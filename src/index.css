@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .perf-gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  /* Static noise texture - rendered once, no live SVG filter */
+  .bg-noise-subtle {
+    background-image: url("data:image/png;base64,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");
+    background-repeat: repeat;
+    background-size: 150px;
+    opacity: 0.03;
+  }
+
+  /* CSS Paint Containment - prevents scroll from triggering full page repaints */
+  .contain-paint {
+    contain: paint;
+  }
+}
